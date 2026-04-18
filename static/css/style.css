@@ -1,0 +1,228 @@
+:root {
+  --bg-start: #f6efe5;
+  --bg-end: #dbe9f4;
+  --card-bg: rgba(255, 252, 247, 0.88);
+  --text-main: #1f2933;
+  --text-soft: #52606d;
+  --accent: #c84c09;
+  --accent-dark: #9f3d08;
+  --success: #1f7a4d;
+  --error: #b42318;
+  --border: rgba(31, 41, 51, 0.1);
+  --shadow: 0 24px 60px rgba(31, 41, 51, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at top left, rgba(200, 76, 9, 0.14), transparent 30%),
+    linear-gradient(135deg, var(--bg-start), var(--bg-end));
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(680px, 100%);
+  padding: 40px 32px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.05;
+}
+
+.subtitle {
+  margin: 18px 0 28px;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.subscription-panel {
+  margin: 0 0 28px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.subscription-copy h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+}
+
+.subscription-copy p {
+  margin: 0 0 18px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.subscriber-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.subscriber-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(31, 41, 51, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.subscriber-form input:focus {
+  outline: 2px solid rgba(200, 76, 9, 0.18);
+  border-color: rgba(200, 76, 9, 0.45);
+}
+
+.secondary-button {
+  border: none;
+  border-radius: 14px;
+  padding: 14px 18px;
+  background: #132238;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.subscriber-list-wrap {
+  margin-top: 8px;
+}
+
+.subscriber-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.subscriber-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: #fffaf2;
+  border: 1px solid rgba(200, 76, 9, 0.16);
+  font-size: 0.95rem;
+}
+
+.remove-button {
+  border: none;
+  background: transparent;
+  color: var(--accent-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.empty-state {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.primary-button {
+  border: none;
+  border-radius: 999px;
+  padding: 16px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--accent), #e06d2f);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 14px 28px rgba(200, 76, 9, 0.25);
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(200, 76, 9, 0.3);
+}
+
+.primary-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.status-box {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.status-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.status-box p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.status-box.loading {
+  border-color: rgba(200, 76, 9, 0.28);
+}
+
+.status-box.success {
+  border-color: rgba(31, 122, 77, 0.28);
+}
+
+.status-box.error {
+  border-color: rgba(180, 35, 24, 0.28);
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 28px 22px;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+
+  .subscriber-form {
+    flex-direction: column;
+  }
+}

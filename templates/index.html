@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily AI News Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <p class="eyebrow">AI Automation Dashboard</p>
+        <h1>Daily AI News Agent</h1>
+        <p class="subtitle">
+          Fetch the latest AI headlines, summarize them with an LLM, and email the digest in one click.
+        </p>
+
+        <section class="subscription-panel">
+          <div class="subscription-copy">
+            <h2>Subscribers</h2>
+            <p>Add your own email or your friends' emails so the digest is sent to all saved recipients.</p>
+          </div>
+
+          <form id="subscriberForm" class="subscriber-form">
+            <input
+              id="emailInput"
+              name="email"
+              type="email"
+              placeholder="Enter subscriber email"
+              required
+            />
+            <button type="submit" class="secondary-button">Add Email</button>
+          </form>
+
+          <div class="subscriber-list-wrap">
+            <span class="status-label">Recipients</span>
+            <div id="subscriberList" class="subscriber-list"></div>
+          </div>
+        </section>
+
+        <button id="runButton" class="primary-button">Send Today's AI News</button>
+
+        <div id="statusBox" class="status-box idle">
+          <span class="status-label">Status</span>
+          <p id="statusText">Ready to run the daily pipeline.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
