@@ -20,5 +20,6 @@ class Config:
     EMAIL_TO = os.getenv("EMAIL_TO", EMAIL)
     SMTP_SERVER = os.getenv("SMTP_SERVER", "smtp.gmail.com")
     SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+    CRON_SECRET = os.getenv("CRON_SECRET", "")
     NEWS_ENDPOINT = "https://newsapi.org/v2/everything"
     NEWS_QUERY = "artificial intelligence OR generative AI OR OpenAI OR Anthropic OR Google DeepMind"

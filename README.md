@@ -9,43 +9,44 @@ A full-stack AI news automation project built with Flask, LangChain, LangGraph, 
 - Uses a LangGraph multi-agent workflow
 - Formats summaries into a professional email digest
 - Sends the digest by email with SMTP
-- Supports multiple subscriber email addresses
+- Supports multiple subscriber email addresses for local development
 - Supports manual trigger from the frontend
-- Supports scheduled execution with `scheduler.py`
-- Ready for deployment on Render
+- Supports automatic daily execution on Vercel with Cron Jobs
 
 ## Project Structure
 
 ```text
 daily-ai-news-agent/
-├── app.py
-├── scheduler.py
-├── config.py
-├── subscriptions.py
-├── requirements.txt
-├── render.yaml
-├── README.md
-├── data/
-│   └── subscribers.json
-├── pipeline/
-│   ├── __init__.py
-│   ├── agents.py
-│   ├── graph.py
-│   ├── prompts.py
-│   ├── state.py
-│   └── tools.py
-├── templates/
-│   └── index.html
-└── static/
-    ├── css/
-    │   └── style.css
-    └── js/
-        └── script.js
++-- api/
+�   +-- index.py
++-- app.py
++-- scheduler.py
++-- config.py
++-- subscriptions.py
++-- requirements.txt
++-- vercel.json
++-- README.md
++-- data/
+�   +-- subscribers.json
++-- pipeline/
+�   +-- __init__.py
+�   +-- agents.py
+�   +-- graph.py
+�   +-- prompts.py
+�   +-- state.py
+�   +-- tools.py
++-- templates/
+�   +-- index.html
++-- static/
+    +-- css/
+    �   +-- style.css
+    +-- js/
+        +-- script.js
 ```
 
 ## Environment Variables
 
-Set these in your local environment or Render dashboard:
+Set these in your local environment or Vercel dashboard:
 
 - `LLM_PROVIDER`
 - `GROQ_API_KEY`
@@ -58,6 +59,7 @@ Set these in your local environment or Render dashboard:
 - `EMAIL_TO`
 - `SMTP_SERVER`
 - `SMTP_PORT`
+- `CRON_SECRET`
 
 Recommended default:
 
@@ -80,6 +82,7 @@ EMAIL_TO=your_email@gmail.com
 
 SMTP_SERVER=smtp.gmail.com
 SMTP_PORT=587
+CRON_SECRET=your_random_secret_here
 ```
 
 ## Local Run
@@ -89,67 +92,60 @@ pip install -r requirements.txt
 python app.py
 ```
 
-## Subscribers
+## Vercel Deployment
 
-The app now includes a simple subscriber system.
+This project is configured for Vercel.
 
-- Add your own email address
-- Add your friends' email addresses
-- Remove subscriber emails from the dashboard
-- Send the digest to every saved subscriber automatically
+### Files used by Vercel
 
-Subscribers are stored in:
+- `api/index.py` exposes the Flask app
+- `vercel.json` sets rewrites and the daily cron job
+- `/api/cron` is the protected route that the Vercel cron job calls
 
-- `data/subscribers.json`
+### Deploy steps
 
-If no saved subscribers exist, the system falls back to `EMAIL_TO`.
+1. Push the project to GitHub
+2. Import the repository into Vercel
+3. Add the required environment variables in the Vercel dashboard
+4. Deploy
 
-## Automatic Daily Sending
+### Required environment variables on Vercel
 
-To send the email automatically every day, run `scheduler.py` with an external scheduler.
+- `LLM_PROVIDER=groq`
+- `GROQ_API_KEY=your_groq_key`
+- `GROQ_MODEL=llama-3.1-8b-instant`
+- `NEWS_API_KEY=your_news_api_key`
+- `EMAIL=your_gmail@gmail.com`
+- `EMAIL_PASSWORD=your_gmail_app_password`
+- `EMAIL_TO=your_email@example.com`
+- `SMTP_SERVER=smtp.gmail.com`
+- `SMTP_PORT=587`
+- `CRON_SECRET=some-long-random-secret`
 
-Recommended setup:
+### Daily schedule
 
-- Flask app runs as a normal Render Web Service
-- Daily email job runs as a Render Cron Job
+`vercel.json` currently uses:
 
-Commands:
-
-- Web service start command: `gunicorn app:app`
-- Cron job command: `python scheduler.py`
-
-Example daily schedule:
-
-- `0 9 * * *`
-
-This runs the job once every day at 9:00.
-
-## Local Scheduling Option
-
-If you want automatic sending from your own computer:
-
-- Windows: Task Scheduler
-- Linux or macOS: `cron`
-
-Command:
-
-```bash
-python scheduler.py
+```json
+{
+  "path": "/api/cron",
+  "schedule": "0 9 * * *"
+}
 ```
 
-## Render Deployment
+That means the digest is triggered once per day at 9:00 UTC.
 
-### Web Service
+## Subscribers
 
-- Build Command: `pip install -r requirements.txt`
-- Start Command: `gunicorn app:app`
+The subscriber UI still works for local development.
 
-### Cron Job
+Important for deployment:
 
-- Command: `python scheduler.py`
-- Schedule: `0 9 * * *`
+- Vercel serverless functions should not rely on local file storage for persistent subscriber data
+- For reliable production subscriber storage, use a database later
+- For now, the best production setup is to use `EMAIL_TO` for the recipient
 
 ## Notes
 
-- `pipeline/tools.py` keeps external tools independent to simulate an MCP-style architecture.
-- `scheduler.py` runs the pipeline once and exits. It does not create any infinite loop.
+- `pipeline/tools.py` keeps external tools independent to simulate an MCP-style architecture
+- `scheduler.py` still exists for local scheduling, but Vercel uses `/api/cron` instead
